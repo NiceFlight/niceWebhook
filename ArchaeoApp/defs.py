@@ -44,7 +44,7 @@ def get_site_detail(tablelist: list, city: str, town: str, site: str) -> dict:
 
 
 def insert_botlog(chatinstance, chatid, chattime):
-    conn = pymysql.connect(host="localhost", user="root", password="204821", database="archaeology")
+    conn = pymysql.connect(host=os.getenv("host"), user=os.getenv("user"), password=str(os.getenv("password")), database=os.getenv("database"))
     with conn.cursor() as cursor:
         cursor.execute("""select 1 from botusers where chatid = %s""", (chatid,))
         result = cursor.fetchone()[0]  # type: ignore
